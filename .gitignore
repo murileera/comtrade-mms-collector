@@ -1,0 +1,8 @@
+collector_bot
+*.o
+*.log
+out/
+state/
+.env
+.vscode/
+.idea/

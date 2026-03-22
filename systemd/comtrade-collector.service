@@ -1,0 +1,24 @@
+[Unit]
+Description=COMTRADE MMS Collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=comtrade
+Group=comtrade
+
+WorkingDirectory=/opt/comtrade-collector
+EnvironmentFile=/etc/comtrade-collector/collector.env
+
+ExecStart=/usr/bin/stdbuf -oL -eL /opt/comtrade-collector/collector_bot \
+--ip ${IED_IP} --port ${IED_PORT} --dir ${REMOTE_DIR} \
+--out ${OUT_DIR} --interval ${INTERVAL_SEC} --hdr ${TRY_HDR}
+
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StardardError=journal
+
+[Install]
+WantedBy=multi-user.target
